@@ -1,0 +1,28 @@
+<!-- templates/result.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prediction Result</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container result-container">
+        <h1>Prediction Result</h1>
+        <div class="prediction-box {% if 'High Risk' in prediction_text %}high-risk{% else %}low-risk{% endif %}">
+            <h2>{{ prediction_text }}</h2>
+            <p>{{ probability_text }}</p>
+        </div>
+        
+        <h3>Preventive Tips:</h3>
+        <ul class="tips-list">
+            {% for tip in tips %}
+                <li>{{ tip }}</li>
+            {% endfor %}
+        </ul>
+        
+        <a href="/" class="btn">Back to Predictor</a>
+    </div>
+</body>
+</html>
